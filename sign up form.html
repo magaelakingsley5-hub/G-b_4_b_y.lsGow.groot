@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> Sign up form </title>
+    <meta charset="UTF-8">
+    <style>
+        input, select {
+            margin-bottom: 50px;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1> Sign up form</h1>
+    <div id="signupform">
+        <label for="firstname"><strong> Firstname:</strong></label>
+        <input type="text" id="firstname" name="firstname" placeholder="John" maxlength="15" required></input>
+    </div>
+    <div>
+        <label for="lastname"><strong> Lastname:</strong></label>
+        <input type="text" id="lastname" name="lastname" placeholder="Doe" maxlength="15" required></input>
+    </div>
+    <div>
+        <label for="Phone-numbers"><strong> Phone numbers:</strong></label>
+        <input type="numbers" id="Phone-numbers" name="Phone-numbers" placeholder="1234-567-890" pattern="[0-9]{4}-[0-9]{3}-[0-9]{3}" required></input>
+    </div>
+    <div>
+        <label for="ID"><strong>ID:</strong></label>
+        <input type="numbers" id="identification-number" name="identification-number" placeholder="123456789" maxlength="13" required></input>
+    </div>
+    <div>
+        <label for="age"><strong>Age:</strong></label>
+        <select id="age" name="age" placeholder="Select-Age" required>
+            <option value="Age" disabled>Select Age</option>
+            <option value="18+">18+</option>
+            <option value="18-">18-</option>
+        </select>
+    </div>
+    <div class="button">
+        <button name="submit" id="submit">Submit</button>
+    </div>
+
+    <script>
+        document.getElementById("signupform").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const firstnameInput = document.getElementById("firstname").value;
+            const lastnameInput = document.getElementById("lastname").value;
+            const ageSelect = document.getElementById("age").value;
+
+            if (firstnameInput && lastnameInput && ageSelect) {
+                window.location.href = "loginform.html";
+            } else if (ageSelect === "18-") {
+                alert("You must be 18 years or older to sign up.");
+
+            } else {
+                alert("Please fill in all fields.");
+            }
+        })
+    </script>
+</body>
+</html>

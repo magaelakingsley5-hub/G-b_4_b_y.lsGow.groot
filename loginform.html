@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> Login form </title>
+    <meta charset="UTF-8">
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        input, select {
+            margin-bottom: 50px;
+        }
+        .button {
+            min-height: 12px;
+            margin-bottom: 20px;
+            size: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1> Login form</h1>
+
+    <form id="loginform">
+        <div class="label-row">
+            <label for="username"><strong>Username:</strong></label>
+            <input type="text" id="username" name="username" placeholder="username" maxlength="20" required></input>
+        </div>
+
+        <div>
+            <label for="password"><strong>Password:</strong></label>
+            <input type="password" id="password" name="password" maxlength="12" required></input>
+            <button type="button" id="togglePassword"><strong>Show</strong></button>
+        </div>
+
+        <div class="button">
+            <button type="submit" id="submit"><strong>Submit</strong></button>
+        </div>
+    </form>
+
+    <div>
+        <label for="signup"><strong>Don't have an account?</strong></label>
+        <a href="sign%20up%20form.html" target="_blank">Sign up here</a>
+    </div>
+
+    <script>
+        document.getElementById("loginform").addEventListener("submit", function(event) {
+    
+            event.preventDefault();
+
+            const usernameInput = document.getElementById("username").value;
+            const passwordInput = document.getElementById("password").value;
+            if (usernameInput === "Kingsley" && passwordInput === "PseUnc35") {
+
+                window.location.href = "b4bys website.html";
+    
+            } else if(usernameInput === "Lesego" && passwordInput === "any") {
+                window.location.href ="Myveryownlesego.html";
+
+            } else {
+
+                window.location.href = "sign up form.html";
+            }
+            
+        });
+    </script>
+</body>
+</html>
